@@ -162,54 +162,6 @@ Once terminal & merchant are registered:
 
 (Details of the charge API must be documented and shared by the Bank.)
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Cashier as Cashier (Merchant)
-    participant T as SmartOne Terminal (HandPay App)
-    participant HP as HandPay Backend
-    participant Bank as Bank Payment API (e-POS)
-
-    Note over Cashier,T: Manual amount entry or via external POS system
-    Cashier->>T: Enter amount (e.g., 75,000 UZS),
-    T->>HP: Open WebSocket payment session { amount, terminal_id }
-
-
-    T->>T: Capture palm data
-    T->>HP: Send palm data for authentication
-
-    Note over T,HP: Palm authentication
-
-    HP->>HP: Identify user by palm
-    HP->>HP: Resolve linked card token
-    HP->>HP: Resolve merchant_id from terminal_id
-    HP->>HP: Prepare payment request
-
-    Note over HP,Bank: Charge user → SINGLE shared e-POS account
-    HP->>Bank: POST /charge
-    Bank-->>HP: { payment_id, status: "processing" }
-
-    HP -->> T: Closes WebSocket { payment_id, status: "processing" }
-
-    Note over HP,Bank: Poll payment status
-    loop until final status
-        HP->>Bank: GET /payment_status { payment_id }
-        Bank-->>HP: { payment_id, status }
-    end
-
-
-
-    alt Approved
-        HP->>HP: Record merchant entitlement
-        HP-->>T: { payment_id, approved: true }
-        T-->>Cashier: Payment Successful
-    else Declined
-        HP-->>T: { payment_id, approved: false, reason }
-        T-->>Cashier: Payment Failed
-    end
-
-```
-
 #### 8. Sequence Diagram – Terminal & Merchant Registration
 
 ```mermaid

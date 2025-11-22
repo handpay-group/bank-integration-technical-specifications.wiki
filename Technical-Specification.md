@@ -309,9 +309,9 @@ Content-Type: application/json
 
 At this moment:
 
-✔️ Palm is registered
-✔️ Identity is verified
-❌ No card is linked yet
+- [x] Palm is registered
+- [x] Identity is verified
+- [ ] No card is linked yet
 
 Next, the user needs to choose a payment card.
 
@@ -378,19 +378,20 @@ _Note: This endpoint can be used to link multiple cards at once. And it can be u
 
 At this point:
 
-✔️ Palm is registered
-✔️ User is identity-verified
-✔️ Card token is linked
-✔️ User can now perform biometric payments
+- [x] Palm is registered
+- [x] User is identity-verified
+- [x] Card token is linked
+- [x] User can now perform biometric payments
 
 ## 3. Card Lifecycle Management
 
 The bank must notify HandPay whenever:
-✔️ User disables HandPay for a card
-✔️ User deletes a card
-✔️ User updates their palm card
-✔️ Card expires or is replaced
-✔️ Card becomes blocked/stolen
+
+- [x] User disables HandPay for a card
+- [x] User deletes a card
+- [x] User updates their palm card
+- [x] Card expires or is replaced
+- [x] Card becomes blocked/stolen
 
 ##### Delete / Unlink a Card
 
@@ -537,22 +538,25 @@ sequenceDiagram
 ## 6. What the Bank Must Implement
 
 Mobile App:
-✔ Add “Enable HandPay” section
-✔ Integrate QR scanner
-✔ Display user cards for linking
-✔ Handle card selection per registered palm
-✔ Show HandPay status page - show registered palm(s) and linked card(s)
+
+- [x] Add “Enable HandPay” section
+- [x] Integrate QR scanner
+- [x] Display user cards for linking
+- [x] Handle card selection per registered palm
+- [x] Show HandPay status page - show registered palm(s) and linked card(s)
 
 Bank Backend:
-✔ Receive registration_token from mobile app
-✔ Call HandPay verification API
-✔ Tokenize user-selected card(s)
-✔ Call HandPay card linking API
-✔ Manage card updates (add, delete, replace, block etc.)
+
+- [x] Receive registration_token from mobile app
+- [x] Call HandPay verification API
+- [x] Tokenize user-selected card(s)
+- [x] Call HandPay card linking API
+- [x] Manage card updates (add, delete, replace, block etc.)
 
 HandPay:
-✔ Provide registration token via terminal
-✔ Validate user identity
-✔ Store card token(s) securely
-✔ Use stored tokens during payments
-✔ Route payments to bank’s payment API using the token
+
+- [x] Provide registration token via terminal
+- [x] Validate user identity
+- [x] Store card token(s) securely
+- [x] Use stored tokens during payments
+- [x] Route payments to bank’s payment API using the token

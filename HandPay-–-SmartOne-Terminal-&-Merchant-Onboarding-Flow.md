@@ -173,7 +173,7 @@ sequenceDiagram
     participant HP as HandPay Backend
 
     Note over Portal,Bank: Merchant onboarding (bank side)
-    Portal->>Bank: Create merchant + ePOS account
+    Portal->>Bank: Create merchant 
     Bank-->>Portal: merchant_id, epos_account
 
     Note over Portal,T: Terminal issuance

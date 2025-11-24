@@ -174,7 +174,7 @@ sequenceDiagram
 
     Note over Portal,Bank: Merchant onboarding (bank side)
     Portal->>Bank: Create merchant 
-    Bank-->>Portal: merchant_id, epos_account
+    Bank-->>Portal: merchant_id
 
     Note over Portal,T: Terminal issuance
     Bank->>Portal: Register terminal for merchant
